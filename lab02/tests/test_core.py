@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from typing import List
 
 from core import (
     StudentRecord,
@@ -16,7 +15,7 @@ from core import (
     with_lab_scores,
 )
 
-SAMPLE_DATA: List[StudentRecord] = [
+SAMPLE_DATA: list[StudentRecord] = [
     {"id": 1, "name": " alex ", "group": "CS-21", "lab_scores": [20.0, 20.0, 20.0]},
     {"id": 2, "name": "ira", "group": "CS-22", "lab_scores": [30.0, 25.0, 20.0]},
     {"id": 3, "name": "max", "group": "CS-21", "lab_scores": [10.0, 15.0, 20.0]},

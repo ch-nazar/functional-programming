@@ -1,15 +1,16 @@
 from __future__ import annotations
 
+from collections.abc import Callable, Iterable, Iterator
 from functools import reduce
 from itertools import islice
-from typing import Any, Callable, Dict, Iterable, Iterator, List, TypedDict
+from typing import Any, TypedDict
 
 
 class StudentRecord(TypedDict, total=False):
     id: int
     name: str
     group: str
-    lab_scores: List[float]
+    lab_scores: list[float]
     total_score: float
     avg_lab: float
 
@@ -30,9 +31,8 @@ def compose(*funcs: Callable[[Any], Any]) -> Callable[[Any], Any]:
 
 def normalize_names() -> Callable[[Iterable[StudentRecord]], Iterator[StudentRecord]]:
     """Normalize student names to Title Case without mutating input records."""
-    return lambda recs: map(
-        lambda r: {**r, "name": str(r.get("name", "")).strip().title()},
-        recs,
+    return lambda recs: (
+        {**r, "name": str(r.get("name", "")).strip().title()} for r in recs
     )
 
 
@@ -72,7 +72,7 @@ def only_admitted(
     )
 
 
-def sort_by_score_desc() -> Callable[[Iterable[StudentRecord]], List[StudentRecord]]:
+def sort_by_score_desc() -> Callable[[Iterable[StudentRecord]], list[StudentRecord]]:
     """Sort students by total_score descending, then by id ascending."""
     return lambda recs: sorted(
         recs,
@@ -80,7 +80,7 @@ def sort_by_score_desc() -> Callable[[Iterable[StudentRecord]], List[StudentReco
     )
 
 
-def take(n: int) -> Callable[[Iterable[StudentRecord]], List[StudentRecord]]:
+def take(n: int) -> Callable[[Iterable[StudentRecord]], list[StudentRecord]]:
     """Take Top-N records."""
     return lambda recs: list(islice(recs, max(0, n)))
 
@@ -88,7 +88,7 @@ def take(n: int) -> Callable[[Iterable[StudentRecord]], List[StudentRecord]]:
 # --- reduce-агрегація ---
 
 
-def reduce_stats(recs: Iterable[StudentRecord]) -> Dict[str, float]:
+def reduce_stats(recs: Iterable[StudentRecord]) -> dict[str, float]:
     """Aggregate count, total_score, and avg_score using functools.reduce."""
     init = {"count": 0.0, "total_score": 0.0}
     acc = reduce(
@@ -116,7 +116,7 @@ def build_pipeline(
     group: str = "CS-21",
     bonus: float = 5.0,
     min_score: float = 60.0,
-) -> Callable[[Iterable[StudentRecord]], List[StudentRecord]]:
+) -> Callable[[Iterable[StudentRecord]], list[StudentRecord]]:
     """Build the full transformation pipeline using functional composition."""
     return compose(
         take(top_n),

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from typing import List
 
 from core import (
     AthleteResult,
@@ -12,7 +11,7 @@ from core import (
     with_scores,
 )
 
-SAMPLE_DATA: List[AthleteResult] = [
+SAMPLE_DATA: list[AthleteResult] = [
     {
         "id": 1,
         "athlete": "Alex",
@@ -91,5 +90,11 @@ def test_pure_helpers_and_compose() -> None:
     assert "final_score" not in rec
     assert updated["final_score"] == 8.0
 
-    f = compose(lambda x: x * 2, lambda x: x + 3)
+    def add_three(x: int) -> int:
+        return x + 3
+
+    def double(x: int) -> int:
+        return x * 2
+
+    f = compose(double, add_three)
     assert f(4) == 14

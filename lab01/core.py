@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import Callable, Dict, Iterable, List, TypedDict, TypeVar
+from collections.abc import Callable, Iterable
+from typing import TypedDict, TypeVar
 
 A = TypeVar("A")
 B = TypeVar("B")
@@ -12,13 +13,13 @@ class AthleteResult(TypedDict, total=False):
     athlete: str
     category: str
     status: str
-    attempts: List[float]
+    attempts: list[float]
     base_score: float
     final_score: float
     qualified: bool
 
 
-AggregateFn = Callable[[List[float]], float]
+AggregateFn = Callable[[list[float]], float]
 BonusFn = Callable[[float, str], float]
 QualifyFn = Callable[[float, str], bool]
 
@@ -65,11 +66,11 @@ def make_results_processor(
     aggregate_fn: AggregateFn,
     bonus_fn: BonusFn,
     qualify_fn: QualifyFn,
-) -> Callable[[Iterable[AthleteResult]], Dict[str, object]]:
+) -> Callable[[Iterable[AthleteResult]], dict[str, object]]:
     """Factory that builds a pure processor parameterized by Callable policies."""
 
-    def process(records: Iterable[AthleteResult]) -> Dict[str, object]:
-        processed: List[AthleteResult] = []
+    def process(records: Iterable[AthleteResult]) -> dict[str, object]:
+        processed: list[AthleteResult] = []
         qualified_count = 0
         total_final_score = 0.0
 

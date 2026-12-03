@@ -1,11 +1,10 @@
 from __future__ import annotations
 
 import argparse
-from typing import List
 
 from core import StudentRecord, build_pipeline, reduce_stats
 
-SAMPLE_STUDENTS: List[StudentRecord] = [
+SAMPLE_STUDENTS: list[StudentRecord] = [
     {
         "id": 1,
         "name": "  олександр коваленко ",

@@ -1,10 +1,8 @@
 from __future__ import annotations
 
-from typing import Dict, List
-
 from core import AthleteResult, make_results_processor
 
-SAMPLE_RESULTS: List[AthleteResult] = [
+SAMPLE_RESULTS: list[AthleteResult] = [
     {
         "id": 1,
         "athlete": "Олександр Коваленко",
@@ -36,7 +34,7 @@ SAMPLE_RESULTS: List[AthleteResult] = [
 ]
 
 
-def render_report(report: Dict[str, object]) -> None:
+def render_report(report: dict[str, object]) -> None:
     """I/O shell: print formatted results to stdout."""
     results = report["results"]
     if not isinstance(results, list):
