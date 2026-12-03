@@ -39,17 +39,20 @@ SAMPLE_RESULTS: List[AthleteResult] = [
 def render_report(report: Dict[str, object]) -> None:
     """I/O shell: print formatted results to stdout."""
     results = report["results"]
-    assert isinstance(results, list)
+    if not isinstance(results, list):
+        return
     for item in results:
         print(
             f"#{item['id']} {item['athlete']} ({item['category']}): "
             f"base={item['base_score']:.2f}, final={item['final_score']:.2f}, "
             f"qualified={item['qualified']}"
         )
+    avg_raw = report["avg_score"]
+    avg_val = float(avg_raw) if isinstance(avg_raw, (int, float)) else 0.0
     print(
         f"Summary -> count={report['count']}, "
         f"qualified={report['qualified_count']}, "
-        f"avg_score={float(report['avg_score']):.2f}"
+        f"avg_score={avg_val:.2f}"
     )
 
 
