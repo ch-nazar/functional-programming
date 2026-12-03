@@ -67,7 +67,6 @@ def test_callable_policies_and_qualification() -> None:
     )
     report = processor(SAMPLE_DATA)
     results = report["results"]
-    assert isinstance(results, list)
     assert len(results) == 2
     assert results[0]["final_score"] == 10.5
     assert results[0]["qualified"] is True

@@ -15,15 +15,15 @@ class StudentRecord(TypedDict, total=False):
     avg_lab: float
 
 
+class Stats(TypedDict):
+    count: float
+    total_score: float
+    avg_score: float
+
+
 def compose(*funcs: Callable[[Any], Any]) -> Callable[[Any], Any]:
     """Compose functions right-to-left: compose(f, g)(x) == f(g(x))."""
-
-    def _composed(x: Any) -> Any:
-        for fn in reversed(funcs):
-            x = fn(x)
-        return x
-
-    return _composed
+    return lambda x: reduce(lambda acc, fn: fn(acc), reversed(funcs), x)
 
 
 # --- Чисті трансформації ---
@@ -88,7 +88,7 @@ def take(n: int) -> Callable[[Iterable[StudentRecord]], list[StudentRecord]]:
 # --- reduce-агрегація ---
 
 
-def reduce_stats(recs: Iterable[StudentRecord]) -> dict[str, float]:
+def reduce_stats(recs: Iterable[StudentRecord]) -> Stats:
     """Aggregate count, total_score, and avg_score using functools.reduce."""
     init = {"count": 0.0, "total_score": 0.0}
     acc = reduce(

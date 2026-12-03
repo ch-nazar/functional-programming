@@ -19,6 +19,14 @@ class AthleteResult(TypedDict, total=False):
     qualified: bool
 
 
+class ProcessingReport(TypedDict):
+    count: int
+    qualified_count: int
+    total_score: float
+    avg_score: float
+    results: list[AthleteResult]
+
+
 AggregateFn = Callable[[list[float]], float]
 BonusFn = Callable[[float, str], float]
 QualifyFn = Callable[[float, str], bool]
@@ -66,10 +74,10 @@ def make_results_processor(
     aggregate_fn: AggregateFn,
     bonus_fn: BonusFn,
     qualify_fn: QualifyFn,
-) -> Callable[[Iterable[AthleteResult]], dict[str, object]]:
+) -> Callable[[Iterable[AthleteResult]], ProcessingReport]:
     """Factory that builds a pure processor parameterized by Callable policies."""
 
-    def process(records: Iterable[AthleteResult]) -> dict[str, object]:
+    def process(records: Iterable[AthleteResult]) -> ProcessingReport:
         processed: list[AthleteResult] = []
         qualified_count = 0
         total_final_score = 0.0
